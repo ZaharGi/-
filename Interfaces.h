@@ -1,0 +1,15 @@
+#pragma once
+#include <iostream>
+
+class Printable {  // Интерфейс "можно вывести на экран"
+public:
+    virtual ~Printable() {}
+    virtual void print() const = 0;
+};
+
+class FileStorable {  // Интерфейс "можно записать в бинарный файл и прочитать из него"
+public:
+    virtual ~FileStorable() {}
+    virtual void save(std::ostream& out) const = 0;
+    virtual bool load(std::istream& in) = 0;  // возвращает false, если запись прочитать не удалось (например, конец файла)
+};
