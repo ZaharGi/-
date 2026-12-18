@@ -3,23 +3,25 @@
 #include <string>
 #include "AppException.h"
 
-int utf8Length(const std::string& s);                      // длина в символах, а не в байтах
-std::string padRight(const std::string& s, int width);     // дополнить пробелами справа
-std::string padLeft(const std::string& s, int width);      // дополнить пробелами слева
-std::string shortText(const std::string& s, int maxChars); // обрезать текст для таблицы
-std::string trim(const std::string& s);                    // убрать пробелы по краям
+using namespace std;
 
-void writeString(std::ostream& out, const std::string& s, size_t bytes);
-std::string readString(std::istream& in, size_t bytes);
-void writeInt(std::ostream& out, int value);
-void readInt(std::istream& in, int& value);
+int utf8Length(const string& s);                      // длина в символах, а не в байтах
+string padRight(const string& s, int width);     // дополнить пробелами справа
+string padLeft(const string& s, int width);      // дополнить пробелами слева
+string shortText(const string& s, int maxChars); // обрезать текст для таблицы
+string trim(const string& s);                    // убрать пробелы по краям
 
-int inputMenu(const std::string& prompt, int minValue, int maxValue);  // Повторяет запрос при неверном пункте
+void writeString(ostream& out, const string& s, size_t bytes);
+string readString(istream& in, size_t bytes);
+void writeInt(ostream& out, int value);
+void readInt(istream& in, int& value);
 
-std::string inputText(const std::string& prompt, int maxChars);  // Строка без права отмены (логин и пароль).
+int inputMenu(const string& prompt, int minValue, int maxValue);  // Повторяет запрос при неверном пункте
 
-bool askInt(const std::string& field, const std::string& prompt, int minValue, int maxValue,
+string inputText(const string& prompt, int maxChars);  // Строка без права отмены (логин и пароль).
+
+bool askInt(const string& field, const string& prompt, int minValue, int maxValue,
             int& value, bool hasDefault = false, int defaultValue = 0);  // Возвращает false при отмене
-bool askText(const std::string& field, const std::string& prompt, int maxChars, std::string& value);
+bool askText(const string& field, const string& prompt, int maxChars, string& value);
 
-bool askYesNo(const std::string& prompt);  // Вопрос "да или нет" (д/н)
+bool askYesNo(const string& prompt);  // Вопрос "да или нет" (д/н)

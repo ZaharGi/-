@@ -1,18 +1,16 @@
 #pragma once
-#include <cstdint>
 #include <string>
+
+using namespace std;
 
 class Auth {  // Вход в программу. В файле хранятся логин, случайная соль и хэш пароля, сам пароль не хранится нигде.
 private:
-    std::string fileName;
+    string fileName;
 
 public:
-    Auth(const std::string& fileName = "users.dat") : fileName(fileName) {}
-
-    static uint64_t hashPassword(uint64_t salt, const std::string& password);
-    static uint64_t makeSalt();
+    Auth(const string& fileName = "users.dat") : fileName(fileName) {}
 
     bool hasUsers() const;
-    void addUser(const std::string& login, const std::string& password);
-    bool check(const std::string& login, const std::string& password) const;
+    void addUser(const string& login, const string& password);
+    bool check(const string& login, const string& password) const;
 };

@@ -5,6 +5,8 @@
 #include <vector>
 #include "Risk.h"
 
+using namespace std;
+
 struct Summary {  // Итог сводки по категориям
     int total = 0;                          // всего записей
     int counts[5] = {0, 0, 0, 0, 0};        // число записей по категориям (индексы 1..4)
@@ -13,7 +15,7 @@ struct Summary {  // Итог сводки по категориям
 };
 
 struct RiskMeasure {
-    std::string text;
+    string text;
     bool done = false;
 };
 
@@ -23,9 +25,9 @@ struct IncidentLoss {
     int downtimeHourlyRubles = 0;
     int downtimeHours = 0;
 
-    std::int64_t total() const {
-        const std::int64_t assetLoss = (static_cast<std::int64_t>(assetRubles) * lossPercent + 50) / 100;
-        const std::int64_t downtimeLoss = static_cast<std::int64_t>(downtimeHourlyRubles) * downtimeHours;
+    int64_t total() const {
+        const int64_t assetLoss = (static_cast<int64_t>(assetRubles) * lossPercent + 50) / 100;
+        const int64_t downtimeLoss = static_cast<int64_t>(downtimeHourlyRubles) * downtimeHours;
         return assetLoss + downtimeLoss;
     }
 };
@@ -36,25 +38,25 @@ struct RiskDetails {
 };
 
 const int MEASURE_MAX_CHARS = 200;
-std::string measureStatus(const RiskMeasure& measure);
+string measureStatus(const RiskMeasure& measure);
 
 class RiskFile {  // Добавляет, изменяет, удаляет и ищет записи прямо в бинарном файле
 private:
-    std::string fileName;
-    std::string missingHint;    // подсказка, что делать, если файла нет
+    string fileName;
+    string missingHint;    // подсказка, что делать, если файла нет
 
-    std::streamoff sizeBytes() const;
+    streamoff sizeBytes() const;
     void checkFormat() const;   // размер файла должен делиться на размер записи
-    std::string detailsName() const;
-    void writeDetails(const std::map<int, RiskDetails>& details) const;
+    string detailsName() const;
+    void writeDetails(const map<int, RiskDetails>& details) const;
     void saveLoss(int id, IncidentLoss loss) const;
     void removeDetails(int id) const;
 
 public:
-    RiskFile(const std::string& fileName, const std::string& missingHint = "");
+    RiskFile(const string& fileName, const string& missingHint = "");
 
-    const std::string& getName() const { return fileName; }
-    std::string tempName() const { return fileName + ".tmp"; }
+    const string& getName() const { return fileName; }
+    string tempName() const { return fileName + ".tmp"; }
 
     bool exists() const;
     void requireExists() const;     // бросает исключение, если файла нет
@@ -69,17 +71,17 @@ public:
     bool update(const Risk& r);     // записать на то же место (по номеру), false если нет такой
     bool update(const Risk& r, IncidentLoss loss);
     bool remove(int id);            // удалить через временный файл, false если нет такой
-    void replaceWith(const std::string& tmpName);   // заменить файл временным
+    void replaceWith(const string& tmpName);   // заменить файл временным
     void clearDetails() const;
-    std::map<int, RiskDetails> readDetails() const;
+    map<int, RiskDetails> readDetails() const;
     RiskDetails readDetails(int id) const;
     RiskMeasure readMeasure(int id) const;
     void saveMeasure(int id, const RiskMeasure& measure) const;
     int completeMeasure(int id, RiskMeasure measure, int probability, int damage);
 
     int printAll() const;                       // вывести записи, вернуть их число
-    int search(const std::string& key) const;   // вывести записи, где в активе есть key
-    int exportTo(const std::string& targetName, int threshold) const;  // отбор во второй файл
+    int search(const string& key) const;   // вывести записи, где в активе есть key
+    int exportTo(const string& targetName, int threshold) const;  // отбор во второй файл
     Summary summarize() const;
-    std::vector<Risk> readAll() const;          // для сортировки и фильтрации
+    vector<Risk> readAll() const;          // для сортировки и фильтрации
 };

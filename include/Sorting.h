@@ -2,6 +2,8 @@
 #include <vector>
 #include "Risk.h"
 
+using namespace std;
+
 enum SortField {  // Поля сортировки
     SORT_ID = 1,
     SORT_ASSET = 2,
@@ -10,7 +12,7 @@ enum SortField {  // Поля сортировки
     SORT_LEVEL = 5
 };
 
-void sortRisks(std::vector<Risk>& list, int field, bool ascending);  // Стабильная сортировка по полю и направлению
+void sortRisks(vector<Risk>& list, int field, bool ascending);  // Стабильная сортировка по полю и направлению
 
-std::vector<Risk> filterByCategory(const std::vector<Risk>& list, int category);
-std::vector<Risk> filterByMinLevel(const std::vector<Risk>& list, int minLevel);
+vector<Risk> filterByCategory(const vector<Risk>& list, int category);
+vector<Risk> filterByMinLevel(const vector<Risk>& list, int minLevel);

@@ -2,7 +2,9 @@
 #include <stdexcept>
 #include <string>
 
-class AppException : public std::runtime_error {
+using namespace std;
+
+class AppException : public runtime_error {
 public:
-    explicit AppException(const std::string& message) : std::runtime_error(message) {}
+    explicit AppException(const string& message) : runtime_error(message) {}
 };
